@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 CPF Reverse Income Calculator</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="spreadsheet.css" />
+  <link rel="stylesheet" href="drawer.css" />
+  <link rel="stylesheet" href="modal.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>2026 CPF Reverse Income Calculator</h1>
+        <p class="subtitle">
+          Enter or paste <strong>OA, SA, MA, RA</strong> amounts (for monthly wages ≤ $8,000).
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-guide" id="openGuideBtn" type="button">2026 CPF Guide</button>
+        <button class="btn" id="toggleAllWorkingsBtn" type="button">Show All Workings</button>
+
+        <div class="sample-dropdown" id="sampleDropdown">
+          <button class="btn" id="loadSampleBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            Load Sample Data ▾
+          </button>
+          <div class="sample-menu" id="sampleMenu" role="listbox"></div>
+        </div>
+
+        <button class="btn btn-danger-outline" id="clearAllBtn" type="button">Clear All</button>
+      </div>
+    </header>
+
+    <!-- 3 Monthly Spreadsheet Panels -->
+    <main id="monthsContainer"></main>
+
+    <!-- Single 3-Month Average Summary Below the 3 Months -->
+    <section class="bottom-summary" id="bottomSummary"></section>
+  </div>
+
+  <!-- Floating Right-Side Bulk Edit Drawer & Button -->
+  <aside class="bulk-drawer" id="bulkDrawer" aria-label="Bulk edit selected rows">
+    <div class="drawer-header">
+      <span class="drawer-title">Bulk Edit (<span id="drawerSelectedCount">0</span> rows)</span>
+      <button type="button" class="btn-ghost" id="closeDrawerBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-field">
+      <label for="bulkLabel">Job Label</label>
+      <input type="text" id="bulkLabel" placeholder="e.g. Grab Car" />
+    </div>
+
+    <div class="drawer-field">
+      <label for="bulkCase">CPF Case</label>
+      <select id="bulkCase">
+        <option value="">— Keep existing —</option>
+        <option value="employee">Normal (SC / 3rd+ Yr PR)</option>
+        <option value="pr_yr1">PR (1st Yr Graduated)</option>
+        <option value="pr_yr2">PR (2nd Yr Graduated)</option>
+        <option value="platform_car">Platform: Car (60% FEDA)</option>
+        <option value="platform_moto">Platform: Moto (35% FEDA)</option>
+        <option value="platform_bike">Platform: Bike (20% FEDA)</option>
+      </select>
+    </div>
+
+    <div class="drawer-field">
+      <label for="bulkAge">Age</label>
+      <input type="text" inputmode="numeric" id="bulkAge" placeholder="e.g. 30" />
+    </div>
+
+    <div class="drawer-field">
+      <label for="bulkOptIn">Pre-1995 Opt-In</label>
+      <select id="bulkOptIn">
+        <option value="">— Keep existing —</option>
+        <option value="true">Opted In (or Born ≥1995)</option>
+        <option value="false">Not Opted In (MA Only)</option>
+      </select>
+    </div>
+
+    <div class="drawer-actions">
+      <button class="btn btn-primary" id="applyBulkBtn" type="button">Apply</button>
+      <button class="btn" id="clearSelectionBtn" type="button">Unselect</button>
+    </div>
+  </aside>
+
+  <button class="bulk-fab" id="toggleDrawerBtn" type="button">
+    Bulk Edit <span class="bulk-badge" id="fabSelectedCount">0</span>
+  </button>
+
+  <!-- 2026 CPF Guide Overlay Modal (Populated by guideModal.js) -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle"></div>
+
+  <script src="cpfEngine.js"></script>
+  <script src="state.js"></script>
+  <script src="renderer.js"></script>
+  <script src="guideModal.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
