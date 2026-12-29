@@ -1,0 +1,102 @@
+/* =========================================================================
+   FLOATING BULK EDIT ACTION BUTTON & RIGHT-SIDE DRAWER
+   ========================================================================= */
+.bulk-fab {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--royal);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 500;
+  font-size: 0.84rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(30, 58, 138, 0.22);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.bulk-fab:hover {
+  background: var(--royal-hover);
+  transform: translateY(-1px);
+}
+
+.bulk-badge {
+  background: #ffffff;
+  color: var(--royal);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.bulk-drawer {
+  position: fixed;
+  right: 26px;
+  bottom: 78px;
+  z-index: 50;
+  width: 295px;
+  background: var(--surface);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  display: none;
+}
+
+.bulk-drawer.open {
+  display: block;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--royal);
+}
+
+.drawer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.drawer-field label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.drawer-field input,
+.drawer-field select {
+  width: 100%;
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.drawer-actions .btn {
+  flex: 1;
+}

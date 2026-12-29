@@ -1,0 +1,569 @@
+/* =========================================================================
+   MONTH CARDS, CLEAN WHITE SPREADSHEET GRID & EMP/ER SPLIT BADGES
+   ========================================================================= */
+.month-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  overflow: visible;
+  box-shadow: var(--shadow-sm);
+}
+
+.month-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.month-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.month-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--royal);
+}
+
+.month-period-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.period-select {
+  border: 1px solid var(--grid-line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.period-select:focus {
+  border-color: var(--royal);
+}
+
+/* Understated plain-text Age indicator (not highlighted) */
+.age-muted {
+  font-size: 0.81rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+.month-total-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--royal);
+  background: var(--royal-soft);
+  border: 1px solid var(--royal-border);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+table.sheet {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1040px;
+}
+
+table.sheet th {
+  background: #fafbfd;
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--grid-line);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+table.sheet th.account-col {
+  color: var(--text-secondary);
+  text-align: right;
+  width: 90px;
+}
+
+table.sheet th.income-col {
+  width: 118px;
+}
+
+table.sheet th.del-col,
+table.sheet td.del-col {
+  width: 38px;
+}
+
+table.sheet th.num,
+table.sheet td.num {
+  text-align: right;
+}
+
+table.sheet th.center,
+table.sheet td.center {
+  text-align: center;
+}
+
+table.sheet td {
+  padding: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  height: 58px;
+  vertical-align: middle;
+}
+
+table.sheet td:last-child,
+table.sheet th:last-child {
+  border-right: none;
+}
+
+table.sheet tr.selected-row td {
+  background: var(--selected-bg);
+}
+
+/* Row Selection Checkboxes */
+.check-cell {
+  width: 44px;
+  cursor: pointer;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 57px;
+  cursor: pointer;
+}
+
+.check-label.header-check {
+  height: 24px;
+}
+
+.row-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--royal);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Flush Numeric Inputs */
+.cell-input {
+  width: 100%;
+  height: 57px;
+  border: none;
+  background: transparent;
+  padding: 0 11px;
+  color: var(--text);
+  outline: none;
+}
+
+.cell-input:focus {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--cell-focus);
+}
+
+.cell-money {
+  text-align: right;
+  font-weight: 500;
+}
+
+td.cell-in-range {
+  background: var(--cell-range) !important;
+}
+
+/* Merged Single-Input Cell (when reversing by Total, Employee, or Employer CPF) */
+td.single-basis-cell {
+  background: var(--surface);
+}
+
+.single-basis-wrap {
+  display: flex;
+  align-items: center;
+  height: 57px;
+}
+
+.single-basis-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--royal);
+  background: var(--royal-soft);
+  border: 1px solid var(--royal-border);
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-left: 11px;
+  white-space: nowrap;
+}
+
+/* Clean Job Label Cell (Restrained Standardized Indicator) */
+.job-tag-cell {
+  display: flex;
+  align-items: stretch;
+  min-height: 57px;
+}
+
+.job-swatch {
+  width: 3px;
+  flex-shrink: 0;
+}
+
+.job-label-input {
+  width: 126px;
+  min-width: 112px;
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  display: block;
+}
+
+.job-label-input:focus {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--cell-focus);
+}
+
+/* Custom CPF Case Dropdown */
+.case-cell {
+  position: relative;
+  min-width: 146px;
+}
+
+.case-trigger {
+  width: 100%;
+  height: 57px;
+  border: none;
+  background: transparent;
+  padding: 6px 22px 6px 11px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.3;
+  color: var(--text);
+  position: relative;
+}
+
+.case-trigger:hover {
+  background: var(--royal-softer);
+}
+
+.case-trigger:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--cell-focus);
+}
+
+.case-trigger::after {
+  content: "▾";
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.case-title {
+  font-weight: 500;
+  font-size: 0.83rem;
+}
+
+.case-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.case-menu {
+  position: fixed;
+  z-index: 90;
+  min-width: 210px;
+  max-height: 290px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--grid-line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 5px;
+  display: none;
+}
+
+.case-menu.open {
+  display: block;
+}
+
+.case-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.case-option:hover {
+  background: var(--surface-subtle);
+}
+
+.case-option.active {
+  background: var(--royal-soft);
+  color: var(--royal);
+}
+
+/* Reverse Basis Selector Dropdown */
+.basis-cell {
+  width: 144px;
+}
+
+.basis-select {
+  width: 100%;
+  height: 57px;
+  border: none;
+  background: transparent;
+  padding: 0 9px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--royal);
+  cursor: pointer;
+  outline: none;
+}
+
+.basis-select:focus {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--cell-focus);
+}
+
+/* Pre-1995 Opt-In Cell */
+.optin-cell {
+  padding: 0 10px !important;
+  white-space: nowrap;
+}
+
+.optin-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.optin-wrap input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--royal);
+  cursor: pointer;
+}
+
+.optin-wrap.disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Total CPF & Employee/Employer Split Pill */
+.total-cpf-cell {
+  padding: 6px 11px !important;
+  white-space: nowrap;
+}
+
+.total-cpf-main {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.split-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.split-pill {
+  font-size: 0.71rem;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.split-pill.emp {
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  border: 1px solid var(--teal-border);
+}
+
+.split-pill.er {
+  background: var(--royal-softer);
+  color: var(--royal);
+  border: 1px solid var(--royal-border);
+}
+
+/* Forward Mode Read-Only Account Allocation Cells */
+.alloc-cell {
+  padding: 0 11px !important;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 2026 Rates & Final Output Cells (Clean White Surface, No Blue Fill) */
+.rate-cell {
+  padding: 6px 11px !important;
+  line-height: 1.3;
+  min-width: 146px;
+}
+
+.rate-top {
+  display: block;
+  font-weight: 600;
+  font-size: 0.83rem;
+  color: var(--text);
+}
+
+.rate-mid {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.rate-bot {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--royal);
+}
+
+.output-cell {
+  padding: 6px 12px !important;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.output-gross {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--royal);
+}
+
+.workings-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.71rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.workings-toggle:hover {
+  background: var(--royal-soft);
+  border-color: var(--royal-border);
+  color: var(--royal);
+}
+
+/* Expandable Inline Workings Row */
+tr.workings-row td {
+  height: auto;
+  padding: 12px 18px;
+  background: #fafbfd;
+  border-bottom: 1px solid var(--border);
+}
+
+.workings-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+.workings-step {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.45;
+}
+
+.step-tag {
+  background: var(--surface);
+  border: 1px solid var(--royal-border);
+  color: var(--royal);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.workings-formula {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Month Footer */
+.month-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.btn-add-row {
+  border: 1px dashed var(--royal-border);
+  background: var(--surface);
+  color: var(--royal);
+  font-weight: 500;
+  font-size: 0.81rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-add-row:hover {
+  background: var(--royal-soft);
+  border-color: var(--royal);
+}

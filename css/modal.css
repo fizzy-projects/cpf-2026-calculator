@@ -1,0 +1,299 @@
+/* =========================================================================
+   2026 CPF GUIDE OVERLAY MODAL, TABS, ACCORDION & INTERACTIVE GRAPH
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 860px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.modal-tabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px;
+  background: var(--royal-softer);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  min-height: 46px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 12px 13px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--royal);
+}
+
+.tab-btn.active {
+  color: var(--royal);
+  font-weight: 600;
+  border-bottom-color: var(--royal);
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  padding: 24px;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--surface);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.guide-h3 {
+  margin: 22px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.guide-h3:first-child {
+  margin-top: 0;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-size: 0.81rem;
+}
+
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--border);
+  padding: 8px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-table th {
+  background: var(--royal-softer);
+  color: var(--royal);
+  font-weight: 600;
+}
+
+.guide-table code,
+.formula-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  background: #ffffff;
+  border: 1px solid var(--royal-border);
+  color: var(--royal);
+  padding: 1px 5px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.formula-box {
+  background: var(--royal-softer);
+  border: 1px solid var(--royal-border);
+  border-left: 3px solid var(--royal);
+  border-radius: 7px;
+  padding: 12px 15px;
+  margin: 10px 0 14px;
+  color: var(--text);
+  font-size: 0.83rem;
+}
+
+.formula-box strong {
+  color: var(--royal);
+}
+
+.guide-note {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+/* Collapsible Formula Derivation Accordion */
+.derivation-accordion {
+  margin: 14px 0 18px;
+  border: 1px solid var(--royal-border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.derivation-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 15px;
+  background: var(--royal-softer);
+  color: var(--royal);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.derivation-summary::-webkit-details-marker {
+  display: none;
+}
+
+.derivation-summary:hover {
+  background: #e3ecf9;
+}
+
+.derivation-chevron {
+  transition: transform 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.derivation-accordion[open] .derivation-chevron {
+  transform: rotate(180deg);
+}
+
+.derivation-content {
+  padding: 14px 16px;
+  border-top: 1px solid var(--royal-border);
+  background: var(--surface);
+}
+
+.derivation-content p:first-child {
+  margin-top: 0;
+}
+
+/* Interactive Wage-Tier Graph Card */
+.graph-card {
+  background: var(--surface);
+  border: 1px solid var(--royal-border);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 12px 0 18px;
+}
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.graph-controls-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.graph-age-label {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.graph-age-select {
+  border: 1px solid var(--royal-border);
+  background: var(--royal-softer);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.graph-age-select:focus {
+  border-color: var(--royal);
+  background: #ffffff;
+}
+
+.graph-caption {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.graph-toggle-group {
+  display: inline-flex;
+  background: var(--royal-softer);
+  border: 1px solid var(--royal-border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.graph-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.graph-toggle-btn.active {
+  background: var(--royal);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.graph-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}

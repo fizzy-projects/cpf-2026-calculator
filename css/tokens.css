@@ -1,0 +1,141 @@
+/* =========================================================================
+   EXQUISITE DARK ROYAL BLUE & WHITE DESIGN TOKENS, TYPOGRAPHY & LAYOUT
+   ========================================================================= */
+:root {
+  /* Crisp White & Porcelain Surfaces */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-tint: #f4f7fb;
+  --surface-subtle: #f1f5f9;
+
+  /* Clean Neutral & Royal-Tinted Borders */
+  --border: #e2e8f0;
+  --grid-line: #dbe2ec;
+  --royal-border: #c7d5eb;
+
+  /* Easy-on-the-Eyes Typography Hierarchy */
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --muted: #64748b;
+
+  /* Dark Royal Navy / Midnight Sapphire Palette */
+  --royal: #1e3a8a;
+  --royal-hover: #172554;
+  --royal-mid: #284b9e;
+  --royal-soft: #eef3fb;
+  --royal-softer: #f6f9fe;
+  --cell-focus: #1e3a8a;
+  --cell-range: rgba(30, 58, 138, 0.08);
+  --selected-bg: #f3f7fd;
+
+  /* Supporting Refined Teal Accent (for subtle Employee/Take-home distinction) */
+  --teal-text: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #ccfbf1;
+
+  /* Typography & Geometry */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 7px;
+  --radius: 12px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 36px 28px 104px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+input, select, button, textarea {
+  font-family: var(--font);
+  font-size: 0.84rem;
+}
+
+/* Header with Generous Breathing Room */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--royal);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bottom Single Summary Card */
+.bottom-summary {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.avg-card {
+  background: var(--surface);
+  border: 1.5px solid var(--royal);
+  border-radius: var(--radius);
+  padding: 20px 26px;
+  min-width: 300px;
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.07);
+}
+
+.avg-card-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--royal);
+  font-weight: 600;
+}
+
+.avg-card-value {
+  margin-top: 6px;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.avg-card-sub {
+  margin-top: 4px;
+  font-size: 0.81rem;
+  color: var(--muted);
+}

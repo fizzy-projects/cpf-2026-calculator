@@ -3,40 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 CPF Reverse Income Calculator</title>
-  <link rel="stylesheet" href="base.css" />
-  <link rel="stylesheet" href="spreadsheet.css" />
-  <link rel="stylesheet" href="drawer.css" />
-  <link rel="stylesheet" href="modal.css" />
+  <title>2026 CPF &amp; Income Calculator</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/spreadsheet.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>2026 CPF Reverse Income Calculator</h1>
-        <p class="subtitle">
-          Enter or paste <strong>OA, SA, MA, RA</strong> amounts (for monthly wages ≤ $8,000).
-        </p>
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title-block">
+        <h1>2026 CPF &amp; Income Calculator</h1>
+        <p class="subtitle" id="appSubtitle">2026 Ordinary Wage ceiling: $8,000</p>
       </div>
+
       <div class="header-actions">
         <button class="btn btn-guide" id="openGuideBtn" type="button">2026 CPF Guide</button>
-        <button class="btn" id="toggleAllWorkingsBtn" type="button">Show All Workings</button>
+        <button class="btn" id="toggleSplitBtn" type="button" aria-pressed="false">
+          Show Emp/Er Split
+        </button>
+        <button class="btn" id="toggleAllWorkingsBtn" type="button" aria-pressed="false">
+          Show All Workings
+        </button>
 
         <div class="sample-dropdown" id="sampleDropdown">
           <button class="btn" id="loadSampleBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
-            Load Sample Data ▾
+            Load Example ▾
           </button>
           <div class="sample-menu" id="sampleMenu" role="listbox"></div>
         </div>
 
-        <button class="btn btn-danger-outline" id="clearAllBtn" type="button">Clear All</button>
+        <button class="btn btn-subtle" id="clearAllBtn" type="button">Clear All</button>
       </div>
     </header>
+
+    <!-- Primary Calculator Direction Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Calculator direction">
+      <button type="button" class="mode-tab active" data-mode="reverse" role="tab" aria-selected="true">
+        <span class="mode-tab-title">Income from CPF</span>
+        <span class="mode-tab-sub">Estimate monthly gross income</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="forward" role="tab" aria-selected="false">
+        <span class="mode-tab-title">CPF from Income</span>
+        <span class="mode-tab-sub">Calculate contributions &amp; allocation</span>
+      </button>
+    </nav>
+
+    <!-- Date of Birth Bar -->
+    <section class="profile-bar" aria-label="Date of birth settings">
+      <div class="profile-left">
+        <label for="dobInput" class="profile-label">Date of Birth</label>
+        <input type="date" id="dobInput" class="dob-input" />
+        <span class="profile-hint" id="dobHint">Sets CPF age per month (defaults to 30)</span>
+      </div>
+      <button type="button" class="btn btn-subtle-royal" id="resetMonthsBtn">
+        Reset Months
+      </button>
+    </section>
 
     <!-- 3 Monthly Spreadsheet Panels -->
     <main id="monthsContainer"></main>
 
-    <!-- Single 3-Month Average Summary Below the 3 Months -->
+    <!-- Single 3-Month Average Summary Card -->
     <section class="bottom-summary" id="bottomSummary"></section>
   </div>
 
@@ -65,13 +96,19 @@
       </select>
     </div>
 
-    <div class="drawer-field">
-      <label for="bulkAge">Age</label>
-      <input type="text" inputmode="numeric" id="bulkAge" placeholder="e.g. 30" />
+    <div class="drawer-field" id="bulkBasisField">
+      <label for="bulkBasis">Calculate Via</label>
+      <select id="bulkBasis">
+        <option value="">— Keep existing —</option>
+        <option value="accounts">OA + SA + MA + RA</option>
+        <option value="total">Total CPF Contribution</option>
+        <option value="employee">Employee / Worker Share</option>
+        <option value="employer">Employer / Operator Share</option>
+      </select>
     </div>
 
     <div class="drawer-field">
-      <label for="bulkOptIn">Pre-1995 Opt-In</label>
+      <label for="bulkOptIn">Pre-1995 Platform Opt-In</label>
       <select id="bulkOptIn">
         <option value="">— Keep existing —</option>
         <option value="true">Opted In (or Born ≥1995)</option>
@@ -89,13 +126,19 @@
     Bulk Edit <span class="bulk-badge" id="fabSelectedCount">0</span>
   </button>
 
-  <!-- 2026 CPF Guide Overlay Modal (Populated by guideModal.js) -->
+  <!-- 2026 CPF Guide Overlay Modal (Loaded from templates/guideModal.html) -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle"></div>
 
-  <script src="cpfEngine.js"></script>
-  <script src="state.js"></script>
-  <script src="renderer.js"></script>
-  <script src="guideModal.js"></script>
-  <script src="events.js"></script>
+  <!-- Modular JavaScript -->
+  <script src="js/cpfConstants.js"></script>
+  <script src="js/dateUtils.js"></script>
+  <script src="js/cpfReverseEngine.js"></script>
+  <script src="js/cpfForwardEngine.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/templateLoader.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/guideModal.js"></script>
+  <script src="js/clipboard.js"></script>
+  <script src="js/events.js"></script>
 </body>
 </html>

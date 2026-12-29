@@ -1,0 +1,181 @@
+<!-- =========================================================================
+     HTML TEMPLATES FOR MONTH CARDS, SPREADSHEET ROWS, WORKINGS & SUMMARY
+     ========================================================================= -->
+
+<template id="tpl-month-card">
+  <section class="month-card">
+    <div class="month-header">
+      <div class="month-title-group">
+        <span class="month-title" data-slot="label"></span>
+        <div class="month-period-controls">
+          <select class="period-select" data-action="change-month" data-slot="monthSelect"></select>
+          <select class="period-select" data-action="change-year" data-slot="yearSelect"></select>
+        </div>
+        <span class="age-muted" data-slot="ageText"></span>
+      </div>
+      <span class="month-total-badge" data-slot="monthTotal"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="sheet">
+        <thead data-slot="thead"></thead>
+        <tbody data-slot="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="month-footer">
+      <button type="button" class="btn-add-row" data-action="add-row" data-slot="addBtn">
+        + Add Job
+      </button>
+    </div>
+  </section>
+</template>
+
+<!-- Reverse Table Header (Income from CPF) -->
+<template id="tpl-thead-reverse">
+  <tr>
+    <th class="center check-cell">
+      <label class="check-label header-check">
+        <input type="checkbox" class="row-checkbox" data-action="select-month" data-slot="selectAllCheckbox" />
+      </label>
+    </th>
+    <th>Job</th>
+    <th>CPF Case</th>
+    <th>Pre-1995</th>
+    <th>Calculate Via</th>
+    <th class="account-col">OA</th>
+    <th class="account-col">SA</th>
+    <th class="account-col">MA</th>
+    <th class="account-col">RA</th>
+    <th class="num">Total CPF</th>
+    <th>2026 Rates</th>
+    <th class="num">Est. Gross Income</th>
+    <th class="del-col"></th>
+  </tr>
+</template>
+
+<!-- Forward Table Header (CPF from Income) -->
+<template id="tpl-thead-forward">
+  <tr>
+    <th class="center check-cell">
+      <label class="check-label header-check">
+        <input type="checkbox" class="row-checkbox" data-action="select-month" data-slot="selectAllCheckbox" />
+      </label>
+    </th>
+    <th>Job</th>
+    <th>CPF Case</th>
+    <th>Pre-1995</th>
+    <th class="account-col income-col">Gross Income</th>
+    <th>2026 Rates</th>
+    <th class="account-col">OA</th>
+    <th class="account-col">SA</th>
+    <th class="account-col">MA</th>
+    <th class="account-col">RA</th>
+    <th class="num">Total CPF</th>
+    <th class="num">Take-Home Pay</th>
+    <th class="del-col"></th>
+  </tr>
+</template>
+
+<!-- Reverse Mode Row Template -->
+<template id="tpl-row-reverse">
+  <tr>
+    <td class="center check-cell">
+      <label class="check-label" aria-label="Select row">
+        <input type="checkbox" class="row-checkbox" data-action="select" data-slot="rowCheckbox" />
+      </label>
+    </td>
+    <td>
+      <div class="job-tag-cell">
+        <span class="job-swatch" data-slot="jobSwatch"></span>
+        <textarea rows="2" class="job-label-input" data-field="label" placeholder="Job" data-slot="jobLabel"></textarea>
+      </div>
+    </td>
+    <td class="case-cell">
+      <button type="button" class="case-trigger" data-action="toggle-case-menu" aria-haspopup="listbox">
+        <span class="case-title" data-slot="caseTitle"></span>
+        <span class="case-sub" data-slot="caseSub"></span>
+      </button>
+      <div class="case-menu" role="listbox" data-slot="caseMenu"></div>
+    </td>
+    <td class="optin-cell">
+      <label class="optin-wrap" data-slot="optInWrap" title="Applies to platform workers born before 1995">
+        <input type="checkbox" data-field="optedIn" data-slot="optInCheckbox" />
+        Opt-in
+      </label>
+    </td>
+    <td class="basis-cell">
+      <select class="basis-select" data-field="reverseBasis" aria-label="Calculate via" data-slot="basisSelect"></select>
+    </td>
+    <!-- Dynamic Input Cells (OA/SA/MA/RA or merged single CPF input) inserted at data-slot="inputCells" -->
+    <td class="num total-cpf-cell" data-slot="totalCpfCell"></td>
+    <td class="rate-cell" data-slot="rateCell"></td>
+    <td class="num output-cell">
+      <span class="output-gross" data-slot="outputValue"></span>
+      <button type="button" class="workings-toggle" data-action="toggle-workings" data-slot="workingsBtn"></button>
+    </td>
+    <td class="center del-col" data-slot="deleteCell"></td>
+  </tr>
+</template>
+
+<!-- Forward Mode Row Template -->
+<template id="tpl-row-forward">
+  <tr>
+    <td class="center check-cell">
+      <label class="check-label" aria-label="Select row">
+        <input type="checkbox" class="row-checkbox" data-action="select" data-slot="rowCheckbox" />
+      </label>
+    </td>
+    <td>
+      <div class="job-tag-cell">
+        <span class="job-swatch" data-slot="jobSwatch"></span>
+        <textarea rows="2" class="job-label-input" data-field="label" placeholder="Job" data-slot="jobLabel"></textarea>
+      </div>
+    </td>
+    <td class="case-cell">
+      <button type="button" class="case-trigger" data-action="toggle-case-menu" aria-haspopup="listbox">
+        <span class="case-title" data-slot="caseTitle"></span>
+        <span class="case-sub" data-slot="caseSub"></span>
+      </button>
+      <div class="case-menu" role="listbox" data-slot="caseMenu"></div>
+    </td>
+    <td class="optin-cell">
+      <label class="optin-wrap" data-slot="optInWrap" title="Applies to platform workers born before 1995">
+        <input type="checkbox" data-field="optedIn" data-slot="optInCheckbox" />
+        Opt-in
+      </label>
+    </td>
+    <td class="income-col">
+      <input type="text" inputmode="decimal" class="cell-input cell-money" data-field="grossIncome" placeholder="0.00" data-slot="incomeInput" />
+    </td>
+    <td class="rate-cell" data-slot="rateCell"></td>
+    <td class="num alloc-cell" data-alloc="oa" data-slot="allocOa"></td>
+    <td class="num alloc-cell" data-alloc="sa" data-slot="allocSa"></td>
+    <td class="num alloc-cell" data-alloc="ma" data-slot="allocMa"></td>
+    <td class="num alloc-cell" data-alloc="ra" data-slot="allocRa"></td>
+    <td class="num total-cpf-cell" data-slot="totalCpfCell"></td>
+    <td class="num output-cell">
+      <span class="output-gross" data-slot="outputValue"></span>
+      <button type="button" class="workings-toggle" data-action="toggle-workings" data-slot="workingsBtn"></button>
+    </td>
+    <td class="center del-col" data-slot="deleteCell"></td>
+  </tr>
+</template>
+
+<!-- Inline Workings Row Template -->
+<template id="tpl-workings-row">
+  <tr class="workings-row">
+    <td colspan="13">
+      <div class="workings-box" data-slot="stepsList"></div>
+    </td>
+  </tr>
+</template>
+
+<!-- Single Bottom Summary Card Template -->
+<template id="tpl-summary-card">
+  <div class="avg-card">
+    <div class="avg-card-label" data-slot="label"></div>
+    <div class="avg-card-value" data-slot="value"></div>
+    <div class="avg-card-sub" data-slot="sub"></div>
+  </div>
+</template>
